@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Booking</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+      }
+      h1 {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .topnav {
+        background: #333;
+        overflow: hidden;
+      }
+      .topnav a {
+        float: left;
+        color: #fff;
+        padding: 14px 16px;
+        text-decoration: none;
+      }
+      .topnav a:hover {
+        background: #ddd;
+        color: black;
+      }
+      .topnav a.active {
+        background: #f10670;
+        color: #fff;
+      }
+      .form-box {
+        width: 400px;
+        margin: 40px auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #f9f9f9;
+      }
+      label {
+        display: inline-block;
+        width: 130px;
+        margin-bottom: 8px;
+      }
+      input {
+        width: 200px;
+        padding: 5px;
+        margin-bottom: 10px;
+      }
+      input[readonly] {
+        background: #eee;
+      }
+      button {
+        background: #f10670;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        display: block;
+        margin: 0 auto;
+      }
+      button:hover {
+        background: #d00560;
+      }
+      footer {
+        background: #333;
+        color: #fff;
+        text-align: center;
+        padding: 14px 16px;
+        width: 100vw;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Movie Ticket - Booking Page</h1>
+    <div class="topnav">
+      <a href="/">Home</a>
+      <a class="active" href="/ticket-book">Book</a>
+      <a href="/history">History</a>
+    </div>
+
+    <div class="form-box">
+      <form action="/book-ticket" method="POST">
+        <label>Movie Name:</label>
+        <input type="text" id="movie" name="movie" readonly /><br />
+        <label>Show Time:</label>
+        <input type="text" id="time" name="time" readonly /><br />
+        <label>Tickets Count:</label>
+        <input type="number" id="tickets" name="tickets" readonly /><br />
+        <label>User Name:</label>
+        <input type="text" name="username" required /><br />
+        <label>Email:</label>
+        <input type="email" name="email" required /><br />
+        <label>Mobile:</label>
+        <input type="number" name="mobile" required /><br />
+        <button type="submit">Confirm Booking</button>
+      </form>
+    </div>
+
+    <footer>&copy; 2025 Movie Ticket Booking | All Rights Reserved.</footer>
+
+    <script>
+      // location represents the current page URL
+      // search property gives the query string part of the URL
+      const params = new URLSearchParams(location.search);
+
+      // Set form values based on URL parameters or default to empty
+      document.getElementById("movie").value = params.get("movie") || "";
+      document.getElementById("time").value = params.get("time") || "";
+      document.getElementById("tickets").value = params.get("ticketcount") || "";
+      // eg: /ticket-book?movie=Kantara%20Movie&time=01%3A00%20PM&ticketcount=2
+
+    </script>
+  </body>
+</html>

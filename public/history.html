@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>History Page</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+      }
+      h1 {
+        text-align: center;
+      }
+      .topnav {
+        background: #333;
+        overflow: hidden;
+      }
+      .topnav a {
+        float: left;
+        color: #fff;
+        padding: 14px 16px;
+        text-decoration: none;
+      }
+      .topnav a:hover {
+        background: #ddd;
+        color: black;
+      }
+      .topnav a.active {
+        background: #f10670;
+        color: white;
+      }
+      .history {
+        margin: 20px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: #f9f9f9;
+      }
+      footer {
+        background: #333;
+        color: #fff;
+        text-align: center;
+        padding: 14px 16px;
+        width: 100vw;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Movie Ticket - History Page</h1>
+    <div class="topnav">
+      <a href="/">Home</a>
+      <a href="/ticket-book">Book</a>
+      <a class="active" href="/history">History</a>
+    </div>
+
+    <div id="historyContainer"></div>
+
+    <footer>&copy; 2025 Movie Ticket Booking | All Rights Reserved.</footer>
+
+    <script>
+
+      // Load booking history from server
+      async function loadHistory() {
+        const res = await fetch("/api/history");
+        const data = await res.json();
+        const container = document.getElementById("historyContainer");
+
+        // If no history found, show message
+        if (data.length === 0) {
+          container.innerHTML = "<p style='text-align:center;'>No booking history found.</p>";
+          return;
+        }
+
+        // Display each booking in history
+        container.innerHTML = data.map((b) => `<div class='history'><pre>${b.content}</pre></div>`).join("");
+      }
+      loadHistory();
+    </script>
+  </body>
+</html>
